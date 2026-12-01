@@ -583,6 +583,8 @@ private fun AutoDelete.cutoffDate(): ZonedDateTime? {
 
     return when (this) {
         AutoDelete.DISABLED -> null
+        AutoDelete.ONE_DAY -> now.minusDays(1)
+        AutoDelete.THREE_DAYS -> now.minusDays(3)
         AutoDelete.WEEKLY -> now.minusWeeks(1)
         AutoDelete.EVERY_TWO_WEEKS -> now.minusWeeks(2)
         AutoDelete.EVERY_MONTH -> now.minusMonths(1)

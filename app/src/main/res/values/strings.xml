@@ -220,6 +220,8 @@
     <string name="settings_list_top_bar_title">Settings</string>
     <string name="settings_auto_delete_articles_title">Keep read articles</string>
     <string name="settings_auto_delete_option_keep_forever">Forever</string>
+    <string name="settings_auto_delete_option_keep_for_one_day">1 day</string>
+    <string name="settings_auto_delete_option_keep_for_three_days">3 days</string>
     <string name="settings_auto_delete_option_keep_for_one_week">1 week</string>
     <string name="settings_auto_delete_option_keep_for_two_week">2 weeks</string>
     <string name="settings_auto_delete_option_keep_for_one_month">1 month</string>

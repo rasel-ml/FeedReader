@@ -70,6 +70,36 @@ class AccountTest {
     }
 
     @Test
+    fun refresh_autoDeleteOneDay() = runTest {
+        val expiredArticle = ArticleFixture(database = account.database).create(
+            publishedAt = nowUTC().minusDays(2).toEpochSecond()
+        )
+        val recentArticle = ArticleFixture(database = account.database).create(
+            publishedAt = nowUTC().minusHours(12).toEpochSecond()
+        )
+        account.preferences.autoDelete.set(AutoDelete.ONE_DAY)
+
+        assertEquals(account.refresh(), Result.success(Unit))
+        assertNull(account.database.reload(expiredArticle))
+        assertNotNull(account.database.reload(recentArticle))
+    }
+
+    @Test
+    fun refresh_autoDeleteThreeDays() = runTest {
+        val expiredArticle = ArticleFixture(database = account.database).create(
+            publishedAt = nowUTC().minusDays(4).toEpochSecond()
+        )
+        val recentArticle = ArticleFixture(database = account.database).create(
+            publishedAt = nowUTC().minusDays(2).toEpochSecond()
+        )
+        account.preferences.autoDelete.set(AutoDelete.THREE_DAYS)
+
+        assertEquals(account.refresh(), Result.success(Unit))
+        assertNull(account.database.reload(expiredArticle))
+        assertNotNull(account.database.reload(recentArticle))
+    }
+
+    @Test
     fun unreadArticleIDs() = runTest {
         val articleFixture = ArticleFixture(account.database)
 
