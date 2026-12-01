@@ -2,6 +2,8 @@ package com.jocmp.capy.accounts
 
 enum class AutoDelete {
     DISABLED,
+    ONE_DAY,
+    THREE_DAYS,
     WEEKLY,
     EVERY_TWO_WEEKS,
     EVERY_MONTH,

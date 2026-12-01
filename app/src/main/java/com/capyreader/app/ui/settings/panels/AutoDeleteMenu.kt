@@ -37,6 +37,8 @@ fun AutoDeleteMenu(
 private fun translationKey(autoDelete: AutoDelete): String {
     val resource = when (autoDelete) {
         AutoDelete.DISABLED -> R.string.settings_auto_delete_option_keep_forever
+        AutoDelete.ONE_DAY -> R.string.settings_auto_delete_option_keep_for_one_day
+        AutoDelete.THREE_DAYS -> R.string.settings_auto_delete_option_keep_for_three_days
         AutoDelete.WEEKLY -> R.string.settings_auto_delete_option_keep_for_one_week
         AutoDelete.EVERY_TWO_WEEKS -> R.string.settings_auto_delete_option_keep_for_two_week
         AutoDelete.EVERY_MONTH -> R.string.settings_auto_delete_option_keep_for_one_month
